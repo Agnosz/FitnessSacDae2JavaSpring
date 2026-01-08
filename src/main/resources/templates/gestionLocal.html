@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestión de Locales | Fitness S.A.C.</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/png" th:href="@{/assets/images/logos/favicon.png}" />
+  <link rel="stylesheet" th:href="@{/assets/css/styles.min.css}" />
+</head>
+
+<body>
+  <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" 
+    data-sidebartype="full" data-sidebar-position="fixed" data-header-position="fixed">
+
+    <!-- Barra superior -->
+    <div class="app-topstrip bg-dark py-6 px-3 w-100 d-lg-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center justify-content-center gap-5 mb-2 mb-lg-0">
+        <a class="d-flex justify-content-center" th:href="@{/home/principal}">
+          <img th:src="@{/assets/images/logos/logo-wrappixel.svg}" alt="Fitness Logo" width="150">
+        </a>
+      </div>
+      <div class="d-lg-flex align-items-center gap-2">
+        <h3 class="text-white mb-2 mb-lg-0 fs-5 text-center">Fitness S.A.C.</h3>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="left-sidebar">
+      <div>
+        <div class="brand-logo d-flex align-items-center justify-content-between">
+          <a th:href="@{/home/principal}" class="text-nowrap logo-img">
+            <img th:src="@{/assets/images/logos/logo.svg}" alt="logo" />
+          </a>
+          <div class="close-btn d-xl-none d-block sidebartoggler cursor-pointer" id="sidebarCollapse">
+            <i class="ti ti-x fs-6"></i>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav scroll-sidebar" data-simplebar="">
+          <ul id="sidebarnav">
+            <li class="nav-small-cap">
+              <iconify-icon icon="solar:menu-dots-linear" class="nav-small-cap-icon fs-4"></iconify-icon>
+              <span class="hide-menu">Gestión</span>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" th:href="@{/local/listar}" aria-expanded="false">
+                <i class="ti ti-building"></i>
+                <span class="hide-menu">Locales</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" th:href="@{/home/principal}" aria-expanded="false">
+                <i class="ti ti-arrow-left"></i>
+                <span class="hide-menu">Volver a Principal</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <div class="body-wrapper">
+      <header class="app-header">
+        <nav class="navbar navbar-expand-lg navbar-light">
+          <ul class="navbar-nav d-xl-none">
+            <li class="nav-item">
+              <a class="nav-link sidebartoggler" id="headerCollapse" href="#"><i class="ti ti-menu-2"></i></a>
+            </li>
+          </ul>
+          <div class="navbar-collapse justify-content-end px-0" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+              <li class="nav-item dropdown">
+                <a class="nav-link" href="#"><img th:src="@{/assets/images/profile/user-1.jpg}" alt="user" width="35"
+                    height="35" class="rounded-circle"></a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </header>
+
+      <!-- Tabla de locales -->
+      <div class="body-wrapper-inner">
+        <div class="container-fluid">
+          <div class="card shadow-sm mt-4">
+            <div class="card-body">
+              <div class="d-md-flex align-items-center justify-content-between">
+                <div>
+                  <h4 class="card-title fw-semibold text-primary">
+                    <i class="ti ti-building"></i> Gestión de Locales
+                  </h4>
+                  <p class="card-subtitle">Administración y control de locales</p>
+                </div>
+
+                <form th:action="@{/local/buscar}" method="get" class="d-flex mt-3 mt-md-0">
+                  <input type="text" class="form-control me-2" name="nombre" placeholder="Buscar por nombre..." />
+                  <button type="submit" class="btn btn-primary"><i class="ti ti-search"></i></button>
+                </form>
+              </div>
+
+              <div class="table-responsive mt-4">
+                <table class="table mb-0 text-nowrap align-middle fs-3">
+                  <thead class="table-light">
+                    <tr>
+                      <th>ID</th>
+                      <th>Nombre</th>
+                      <th>Dirección</th>
+                      <th>Capacidad</th>
+                      <th class="text-center">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr th:each="local : ${listaLocales}">
+                      <td th:text="${local.idLocal}"></td>
+                      <td th:text="${local.nombre}"></td>
+                      <td th:text="${local.direccion}"></td>
+                      <td th:text="${local.capacidad}"></td>
+                      <td class="text-center">
+                        <a th:href="@{/local/editar/{idLocal}(idLocal=${local.idLocal})}"
+                          class="btn btn-warning btn-sm me-2"><i class="ti ti-pencil"></i> Editar</a>
+                        <a th:href="@{/local/eliminar/{idLocal}(idLocal=${local.idLocal})}"
+                          class="btn btn-danger btn-sm"
+                          onclick="return confirm('¿Deseas eliminar este local?');">
+                          <i class="ti ti-trash"></i> Eliminar</a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="d-flex justify-content-end mt-4">
+                <a th:href="@{/local/nuevo}" class="btn btn-success px-4">
+                  <i class="ti ti-plus"></i> Agregar Local
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="py-6 px-6 text-center">
+            <p class="mb-0 fs-4">Design and Developed by Juan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script th:src="@{/assets/libs/jquery/dist/jquery.min.js}"></script>
+  <script th:src="@{/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js}"></script>
+  <script th:src="@{/assets/js/sidebarmenu.js}"></script>
+  <script th:src="@{/assets/js/app.min.js}"></script>
+</body>
+</html>
